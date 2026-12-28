@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enquiry automation concept for The Beresford Dental Clinic</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F1E8;
+  --ink:#1C1B19;
+  --soft:#3D3B36;
+  --rule:#D9D2C3;
+  --green:#2E5A4C;
+  --sheet:#FCFAF5;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --sans:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+a{color:var(--green);text-underline-offset:3px}
+h1{font:normal 400 clamp(2.25rem,4vw,3.25rem)/1.15 var(--serif);text-wrap:balance}
+h2,h3{font-family:var(--serif);font-weight:500;line-height:1.15;text-wrap:balance}
+h2{font-size:clamp(1.7rem,2.6vw,2.15rem);margin-bottom:24px}
+h3{font-size:1.35rem;margin-bottom:12px}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+
+header{border-bottom:1px solid var(--rule)}
+.nav{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px 32px;padding-top:20px;padding-bottom:20px}
+.brand{font:500 1.35rem var(--serif);color:var(--ink);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:.95rem}
+nav a{color:var(--ink);text-decoration:none}
+nav a:hover{text-decoration:underline}
+
+.hero{display:grid;grid-template-columns:repeat(12,1fr);column-gap:32px;padding-top:72px;padding-bottom:72px}
+.hero-text{grid-column:1/8}
+.hero-text p{margin-top:24px;max-width:36em}
+.entry{grid-column:9/13;align-self:end}
+.entry p{font-weight:600;margin-bottom:8px}
+.entry button{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--rule);padding:14px 0;font:500 1.2rem/1.35 var(--serif);color:var(--ink);cursor:pointer}
+.entry button:last-child{border-bottom:1px solid var(--rule)}
+.entry button:hover{color:var(--green);text-decoration:underline;text-underline-offset:4px}
+
+section{border-top:1px solid var(--rule);padding:64px 0;scroll-margin-top:0}
+
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.btn{font:600 .95rem/1.3 var(--sans);padding:11px 18px;border-radius:3px;border:1px solid var(--green);background:var(--green);color:#fff;cursor:pointer}
+.btn:hover{background:#23463B}
+.btn.alt{background:transparent;color:var(--green)}
+.btn.alt:hover{background:var(--sheet)}
+.btn[aria-pressed="true"]{background:var(--green);color:#fff}
+
+.sim{display:grid;grid-template-columns:7fr 5fr;border:1px solid var(--rule);border-radius:4px;background:var(--sheet)}
+.pane{padding:28px;min-width:0}
+.pane + .pane{border-left:1px solid var(--rule);background:var(--paper)}
+.question{font:500 1.55rem/1.3 var(--serif);padding-bottom:18px;border-bottom:1px solid var(--rule);margin-bottom:18px}
+.reply p{margin-bottom:14px}
+.price{font:500 2.2rem/1.2 var(--serif);display:block;margin:4px 0 12px}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.choices .btn{min-width:52px}
+form{margin-top:8px}
+label{display:block;font-weight:600;font-size:.92rem;margin-bottom:4px}
+.field{margin-bottom:14px}
+input[type=text],input[type=number],select{width:100%;font:400 1rem var(--sans);color:var(--ink);background:#fff;border:1px solid #77736A;border-radius:2px;padding:10px 12px}
+.error{color:#8A2416;font-weight:600;font-size:.92rem;margin-bottom:12px}
+.small{font-size:.9rem;color:var(--soft)}
+
+.log{list-style:none;font-size:.93rem}
+.log li{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--rule)}
+.log li b{font-weight:600}
+.log li span{overflow-wrap:anywhere}
+
+table{width:100%;border-collapse:collapse;text-align:left}
+th,td{padding:16px 16px 16px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{font-size:.92rem;font-weight:600;border-bottom-color:var(--ink)}
+.services td:first-child{width:72px;font-family:var(--serif);font-size:1.2rem}
+.services th[scope=row]{font:500 1.4rem var(--serif);width:40%}
+.services .from{font:500 1.35rem var(--serif)}
+.services .from span{font:400 .95rem var(--sans);display:block;color:var(--soft)}
+
+.split{display:grid;grid-template-columns:5fr 7fr;column-gap:56px}
+.ruled{list-style:none}
+.ruled li{padding:14px 0;border-top:1px solid var(--rule)}
+.queue{font-size:.93rem}
+.queue td{overflow-wrap:anywhere}
+.empty{padding:18px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+
+.est{display:grid;grid-template-columns:7fr 5fr;column-gap:56px}
+.control{padding:16px 0;border-top:1px solid var(--rule)}
+.control .row{display:grid;grid-template-columns:1fr 112px;gap:20px;align-items:center}
+input[type=range]{width:100%;accent-color:var(--green)}
+.results{border:1px solid var(--rule);border-radius:4px;background:var(--sheet);padding:28px;align-self:start}
+.results dt{font-weight:600}
+.results dd{font:500 clamp(2.2rem,4vw,3rem)/1.2 var(--serif);margin-bottom:20px;overflow-wrap:anywhere}
+
+.rollout{font-size:.95rem}
+.rollout th[scope=row]{width:19%;font:500 1.2rem/1.35 var(--serif)}
+.rollout th[scope=row] span{display:block;font:400 .92rem var(--sans);color:var(--soft)}
+.rollout td{width:27%}
+
+.contact th{width:28%;font-weight:600}
+footer{border-top:1px solid var(--rule);padding:24px 0 40px;font-size:.88rem;color:var(--soft)}
+
+@media (max-width:860px){
+  .wrap{padding:0 20px}
+  .hero{display:block;padding-top:44px;padding-bottom:48px}
+  .entry{margin-top:40px}
+  section{padding:48px 0}
+  .sim,.split,.est{grid-template-columns:1fr}
+  .split,.est{row-gap:40px}
+  .pane{padding:20px}
+  .pane + .pane{border-left:0;border-top:1px solid var(--rule)}
+  .rollout thead{display:none}
+  .rollout tr,.rollout th[scope=row],.rollout td{display:block;width:100%}
+  .rollout th[scope=row]{width:100%;border:0;padding-bottom:4px}
+  .rollout td{width:100%;border:0;padding:8px 0}
+  .rollout td::before{content:attr(data-label);display:block;font-weight:600}
+  .rollout tr{border-bottom:1px solid var(--rule);padding-bottom:12px}
+  .services td:first-child{width:44px}
+  .contact th{width:36%}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">The Beresford Dental Clinic</a>
+    <nav aria-label="Page sections">
+      <a href="#prototype">Prototype</a>
+      <a href="#handoff">Handoff</a>
+      <a href="#estimate">Time estimate</a>
+      <a href="#rollout">Rollout</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="hero-text">
+      <h1>Ask about treatment, price or finance.</h1>
+      <p>Consultation requests arrive through a static contact form, and price and finance questions repeat. This concept replies to the routine ones at once and passes everything else to your coordinators with the details already collected.</p>
+    </div>
+    <div class="entry">
+      <p>Try a patient question</p>
+      <button type="button" data-jump="a">How much is composite bonding?</button>
+      <button type="button" data-jump="b">Do you offer finance on implants?</button>
+      <button type="button" data-jump="c">I'd like a consultation for a smile makeover.</button>
+    </div>
+  </div>
+
+  <section id="prototype">
+    <div class="wrap">
+      <h2>What the patient sees, and what your team gets</h2>
+      <div class="tabs" role="group" aria-label="Choose a scenario">
+        <button type="button" class="btn alt" data-tab="a" aria-pressed="true">Bonding price</button>
+        <button type="button" class="btn alt" data-tab="b" aria-pressed="false">Implant finance</button>
+        <button type="button" class="btn alt" data-tab="c" aria-pressed="false">Makeover consultation</button>
+      </div>
+      <div class="sim">
+        <div class="pane">
+          <div class="question" id="question"></div>
+          <div class="reply" id="reply" aria-live="polite"></div>
+        </div>
+        <div class="pane">
+          <h3>Workflow log</h3>
+          <ol class="log" id="log"></ol>
+        </div>
+      </div>
+      <p class="small" style="margin-top:12px">Demonstration only. Nothing you type is sent or stored.</p>
+    </div>
+  </section>
+
+  <section id="handoff">
+    <div class="wrap split">
+      <div>
+        <h2>Answered automatically</h2>
+        <ul class="ruled">
+          <li>Composite bonding price: from £250 per tooth</li>
+          <li>Smile makeover packages: from £3,000 to £5,000</li>
+          <li>Whether finance is available</li>
+          <li>Which treatments the clinic offers: general, cosmetic, implant and smile makeover care</li>
+        </ul>
+        <h3 style="margin-top:32px">Always handled by a person</h3>
+        <ul class="ruled">
+          <li>Finance eligibility and terms</li>
+          <li>Pain, swelling or other clinical concerns</li>
+          <li>Suitability for treatment and final quotes</li>
+          <li>Any question the system is unsure about</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Coordinator queue</h2>
+        <div id="queue" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <h2>Treatments and published prices</h2>
+      <table class="services">
+        <thead><tr><th scope="col"><span aria-label="Number">No.</span></th><th scope="col">Treatment</th><th scope="col">From</th></tr></thead>
+        <tbody>
+          <tr><td>01</td><th scope="row">General</th><td></td></tr>
+          <tr><td>02</td><th scope="row">Cosmetic</th><td class="from">£250 per tooth<span>Composite bonding</span></td></tr>
+          <tr><td>03</td><th scope="row">Implants</th><td></td></tr>
+          <tr><td>04</td><th scope="row">Smile makeover</th><td class="from">£3,000 to £5,000<span>Packages</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="estimate">
+    <div class="wrap">
+      <h2>Estimate the staff time, using your numbers</h2>
+      <div class="est">
+        <div>
+          <p style="margin-bottom:20px">This is an editable estimate. The starting values are assumptions, not Beresford data, so replace them with your own.</p>
+          <div class="control">
+            <label for="n-vol">Enquiries per week <span class="small">(assumed 40)</span></label>
+            <div class="row">
+              <input type="range" id="r-vol" min="0" max="300" step="1" value="40" aria-label="Enquiries per week slider">
+              <input type="number" id="n-vol" min="0" max="2000" step="1" value="40">
+            </div>
+          </div>
+          <div class="control">
+            <label for="n-min">Staff minutes per enquiry <span class="small">(assumed 6)</span></label>
+            <div class="row">
+              <input type="range" id="r-min" min="1" max="30" step="1" value="6" aria-label="Minutes per enquiry slider">
+              <input type="number" id="n-min" min="0" max="120" step="1" value="6">
+            </div>
+          </div>
+          <div class="control">
+            <label for="n-cost">Staff hourly cost in £ <span class="small">(assumed 16)</span></label>
+            <div class="row">
+              <input type="range" id="r-cost" min="10" max="60" step="1" value="16" aria-label="Hourly cost slider">
+              <input type="number" id="n-cost" min="0" max="500" step="0.5" value="16">
+            </div>
+          </div>
+          <div class="control">
+            <label for="n-share">Share of enquiries needing no staff time, % <span class="small">(assumed 40)</span></label>
+            <div class="row">
+              <input type="range" id="r-share" min="0" max="100" step="5" value="40" aria-label="Share handled automatically slider">
+              <input type="number" id="n-share" min="0" max="100" step="1" value="40">
+            </div>
+          </div>
+        </div>
+        <div class="results">
+          <dl aria-live="polite">
+            <dt>Weekly hours saved</dt>
+            <dd id="out-hours"></dd>
+            <dt>Monthly saving in staff time</dt>
+            <dd id="out-money"></dd>
+          </dl>
+          <p class="small">Enquiries × minutes × share, divided by 60, gives weekly hours. Monthly value uses 52 weeks over 12 months. Software and staff review time are not deducted.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rollout">
+    <div class="wrap">
+      <h2>14-day rollout</h2>
+      <table class="rollout">
+        <thead><tr><th scope="col">Stage</th><th scope="col">Price and FAQ replies</th><th scope="col">Finance routing</th><th scope="col">Consult triage</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row">Days 1 to 3<span>Shadow mode: staff review every reply</span></th>
+            <td data-label="Price and FAQ replies">Drafts replies from published prices for staff to approve.</td>
+            <td data-label="Finance routing">Flags finance questions and suggests who should answer.</td>
+            <td data-label="Consult triage">Summarises each request for a coordinator to check.</td>
+          </tr>
+          <tr>
+            <th scope="row">Days 4 to 9<span>Live, with staff handoff on any uncertain query</span></th>
+            <td data-label="Price and FAQ replies">Sends approved answers. Unfamiliar questions go to staff.</td>
+            <td data-label="Finance routing">Confirms availability and passes terms to the clinic team.</td>
+            <td data-label="Consult triage">Collects name, contact and time, then queues the request.</td>
+          </tr>
+          <tr>
+            <th scope="row">Days 10 to 14<span>Tune and measure</span></th>
+            <td data-label="Price and FAQ replies">Refine wording. Measure response time.</td>
+            <td data-label="Finance routing">Measure handoff rate and fix misrouted questions.</td>
+            <td data-label="Consult triage">Adjust the questions asked. Measure time to first contact.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Contact the clinic</h2>
+      <table class="contact">
+        <tbody>
+          <tr><th scope="row">Address</th><td>Victoria, London. Full address on the <a href="https://beresforddentalclinic.co.uk" rel="noopener">clinic website</a>.</td></tr>
+          <tr><th scope="row">Phone</th><td>Listed on the <a href="https://beresforddentalclinic.co.uk" rel="noopener">clinic website</a>.</td></tr>
+          <tr><th scope="row">Booking</th><td><a href="https://beresforddentalclinic.co.uk" rel="noopener">beresforddentalclinic.co.uk</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Independent concept prepared for The Beresford Dental Clinic — not affiliated.</div>
+</footer>
+
+<script>
+(function(){
+  var questions = {
+    a: "How much is composite bonding?",
+    b: "Do you offer finance on implants?",
+    c: "I'd like a consultation for a smile makeover."
+  };
+  function fresh(){ return {teeth:null, form:false, sent:null}; }
+  var state = {a:fresh(), b:fresh(), c:fresh()};
+  var current = "a";
+  var queue = [];
+  var replyEl = document.getElementById("reply");
+  var logEl = document.getElementById("log");
+  var questionEl = document.getElementById("question");
+
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function gbp(n){ return "£" + n.toLocaleString("en-GB"); }
+  function teethText(n){ return n + (n === 1 ? " tooth" : " teeth"); }
+
+  function formHtml(label){
+    return '<form id="enquiry" novalidate>' +
+      '<div class="field"><label for="f-name">Name</label><input type="text" id="f-name" autocomplete="off"></div>' +
+      '<div class="field"><label for="f-contact">Email or phone</label><input type="text" id="f-contact" autocomplete="off"></div>' +
+      '<div class="field"><label for="f-time">Preferred time</label><select id="f-time">' +
+      '<option value="">Choose a time</option><option>Weekday morning</option><option>Weekday afternoon</option><option>Later in the day</option><option>No preference</option></select></div>' +
+      '<p class="error" id="f-error" role="alert" hidden></p>' +
+      '<button type="submit" class="btn">' + label + '</button></form>';
+  }
+
+  function sentHtml(s){
+    return '<p><strong>Thank you, ' + esc(s.sent.name) + '.</strong> Your request is with the clinic team. A coordinator will contact you to agree a time. No appointment is booked yet.</p>' +
+      '<p><a href="#handoff">See it in the coordinator queue</a></p>' +
+      '<button type="button" class="btn alt" data-act="reset">Start again</button>';
+  }
+
+  function replyHtml(){
+    var s = state[current], h = "";
+    if (s.sent) return sentHtml(s);
+    if (current === "a"){
+      h = '<p>Composite bonding at Beresford starts from</p><span class="price">£250 per tooth</span><p>How many teeth are you thinking about?</p><div class="choices" role="group" aria-label="Number of teeth">';
+      [1,2,4,6,8].forEach(function(n){
+        h += '<button type="button" class="btn alt" data-teeth="' + n + '" aria-pressed="' + (s.teeth === n) + '">' + n + '</button>';
+      });
+      h += '<button type="button" class="btn alt" data-teeth="0" aria-pressed="' + (s.teeth === 0) + '">Not sure</button></div>';
+      if (s.teeth !== null){
+        h += s.teeth
+          ? '<p>For ' + teethText(s.teeth) + ', the starting figure is <strong>from ' + gbp(s.teeth * 250) + '</strong>. This is not a quote. A dentist confirms the price after seeing you.</p>'
+          : '<p>That is fine. A dentist can advise on the number of teeth at a consultation.</p>';
+        h += s.form ? formHtml("Request consultation") : '<button type="button" class="btn" data-act="form">Book a consultation</button>';
+      }
+    } else if (current === "b"){
+      h = '<p><strong>Yes, finance is available.</strong> Eligibility and terms depend on your circumstances and treatment plan, so a member of the clinic team will go through them with you.</p>';
+      h += s.form ? formHtml("Send to the clinic team") : '<button type="button" class="btn" data-act="form">Ask the team about terms</button>';
+    } else {
+      h = '<p>Smile makeover packages start from</p><span class="price">£3,000 to £5,000</span><p>Your price depends on the treatment plan. Leave your details and a coordinator will arrange your consultation.</p>' + formHtml("Request consultation");
+    }
+    return h;
+  }
+
+  function logRows(){
+    var s = state[current], r = [["Received", "Website enquiry"]];
+    if (current === "a"){
+      r.push(["Intent", "Price question: composite bonding"], ["Source", "Published price, £250 per tooth"], ["Reply", "Sent automatically. Asked for number of teeth"]);
+      if (s.teeth !== null) r.push(["Captured", s.teeth ? teethText(s.teeth) + ", from " + gbp(s.teeth * 250) : "Number of teeth not yet known"]);
+      if (s.form) r.push(["Next step", "Collecting consultation details"]);
+    } else if (current === "b"){
+      r.push(["Intent", "Finance question: implants"], ["Source", "Finance availability confirmed. No terms quoted"], ["Reply", "Sent automatically"], ["Route", "Clinic team, for eligibility and terms"]);
+      if (s.form) r.push(["Next step", "Collecting contact details"]);
+    } else {
+      r.push(["Intent", "Consultation request: smile makeover"], ["Source", "Published package range, £3,000 to £5,000"], ["Reply", "Sent automatically. Asked for contact details"]);
+    }
+    if (s.sent){
+      if (s.form && current !== "c") r.pop();
+      r.push(["Captured", s.sent.name + ", " + s.sent.contact + ", " + s.sent.time.toLowerCase()], ["Queued", "Coordinator queue, reference " + s.sent.ref], ["Status", "Awaiting a person. No appointment booked"]);
+    } else {
+      r.push(["Status", current === "b" ? "Needs a person for terms. Awaiting patient details" : "Awaiting patient"]);
+    }
+    return r;
+  }
+
+  function render(){
+    questionEl.textContent = questions[current];
+    replyEl.innerHTML = replyHtml();
+    logEl.innerHTML = logRows().map(function(x){
+      return "<li><b>" + esc(x[0]) + "</b><span>" + esc(x[1]) + "</span></li>";
+    }).join("");
+    document.querySelectorAll("[data-tab]").forEach(function(b){
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-tab") === current));
+    });
+  }
+
+  function renderQueue(){
+    var el = document.getElementById("queue");
+    if (!queue.length){
+      el.innerHTML = '<p class="empty">No requests yet. Complete a scenario above and it will appear here with its details.</p>';
+      return;
+    }
+    el.innerHTML = '<table class="queue"><thead><tr><th scope="col">Ref.</th><th scope="col">Patient</th><th scope="col">Request</th><th scope="col">Preferred time</th></tr></thead><tbody>' +
+      queue.map(function(q){
+        return "<tr><td>" + q.ref + "</td><td><strong>" + esc(q.name) + "</strong><br>" + esc(q.contact) + "</td><td>" + esc(q.topic) + "</td><td>" + esc(q.time) + "</td></tr>";
+      }).join("") + "</tbody></table>";
+  }
+
+  document.querySelectorAll("[data-tab]").forEach(function(b){
+    b.addEventListener("click", function(){ current = b.getAttribute("data-tab"); render(); });
+  });
+  document.querySelectorAll("[data-jump]").forEach(function(b){
+    b.addEventListener("click", function(){
+      current = b.getAttribute("data-jump");
+      render();
+      document.getElementById("prototype").scrollIntoView();
+    });
+  });
+
+  replyEl.addEventListener("click", function(e){
+    var t = e.target.closest("button");
+    if (!t) return;
+    var s = state[current];
+    if (t.hasAttribute("data-teeth")){
+      var n = t.getAttribute("data-teeth");
+      s.teeth = Number(n);
+      render();
+      replyEl.querySelector('[data-teeth="' + n + '"]').focus();
+    } else if (t.getAttribute("data-act") === "form"){
+      s.form = true;
+      render();
+      document.getElementById("f-name").focus();
+    } else if (t.getAttribute("data-act") === "reset"){
+      state[current] = fresh();
+      render();
+    }
+  });
+
+  replyEl.addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = document.getElementById("f-name").value.trim();
+    var contact = document.getElementById("f-contact").value.trim();
+    var time = document.getElementById("f-time").value;
+    var err = document.getElementById("f-error");
+    var validContact = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact) || (/^[+()\d\s-]+$/.test(contact) && contact.replace(/\D/g,"").length >= 10);
+    var msg = !name ? "Enter your name." : !validContact ? "Enter a valid email address or phone number." : !time ? "Choose a preferred time." : "";
+    if (msg){ err.textContent = msg; err.hidden = false; return; }
+    var s = state[current];
+    var topic = current === "a"
+      ? "Composite bonding consultation" + (s.teeth ? ", " + teethText(s.teeth) : "")
+      : current === "b" ? "Implant finance: eligibility and terms" : "Smile makeover consultation";
+    s.sent = {ref: "D" + String(queue.length + 1).padStart(2,"0"), name:name, contact:contact, time:time, topic:topic};
+    queue.push(s.sent);
+    render();
+    renderQueue();
+  });
+
+  var keys = ["vol","min","cost","share"];
+  function val(k){
+    var el = document.getElementById("n-" + k);
+    var v = parseFloat(el.value);
+    if (!isFinite(v) || v < 0) v = 0;
+    return Math.min(v, Number(el.max));
+  }
+  function calc(){
+    var hours = val("vol") * val("min") * (val("share") / 100) / 60;
+    var money = hours * val("cost") * 52 / 12;
+    document.getElementById("out-hours").textContent = hours.toLocaleString("en-GB",{maximumFractionDigits:1}) + (hours === 1 ? " hour" : " hours");
+    document.getElementById("out-money").textContent = gbp(Math.round(money));
+  }
+  keys.forEach(function(k){
+    var r = document.getElementById("r-" + k), n = document.getElementById("n-" + k);
+    r.addEventListener("input", function(){ n.value = r.value; calc(); });
+    n.addEventListener("input", function(){ r.value = val(k); calc(); });
+    n.addEventListener("change", function(){ n.value = val(k); r.value = n.value; calc(); });
+  });
+
+  render();
+  renderQueue();
+  calc();
+})();
+</script>
+</body>
+</html>
