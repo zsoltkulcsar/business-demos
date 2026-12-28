@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harley Street Dental Clinic: enquiry automation concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F4EE;--ink:#1A1A17;--soft:#43423C;--line:#D9D3C7;--accent:#2F5D62;--surface:#EFEBE3;--serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+a{color:var(--ink);text-decoration-color:var(--accent);text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1{font-family:var(--sans);font-weight:500;letter-spacing:-.025em;font-size:clamp(2.2rem,4.6vw,3.6rem);line-height:1.12}
+h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
+h2{font-size:clamp(1.8rem,3vw,2.4rem);line-height:1.15;margin-bottom:28px}
+h3{font-size:1.35rem;line-height:1.3;font-weight:500}
+header.nav{border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 24px;padding-top:18px;padding-bottom:18px}
+.brand{font:500 1.25rem var(--serif);text-decoration:none}
+nav{display:flex;gap:24px;flex-wrap:wrap;font-size:.9rem}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:repeat(12,1fr);padding-top:88px;padding-bottom:80px}
+.hero>div{grid-column:1/span 7}
+.hero p{margin:24px 0 32px;font-size:1.1rem;color:var(--soft);max-width:36em}
+.btn{display:inline-block;font:600 .92rem var(--sans);padding:11px 18px;border:1px solid var(--accent);border-radius:3px;background:var(--accent);color:#FFFDF8;text-decoration:none;cursor:pointer}
+.btn:hover{background:#244A4E}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--surface)}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+section{border-top:1px solid var(--line);padding:72px 0}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:.94rem}
+th{font-weight:600;padding:10px 16px 10px 0;border-bottom:1px solid var(--ink);vertical-align:bottom}
+td{padding:16px 16px 16px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:600}
+.tabs{display:flex;border-bottom:1px solid var(--ink);flex-wrap:wrap}
+.tabs button{background:none;border:0;border-radius:3px 3px 0 0;padding:14px 20px;font:500 .95rem var(--sans);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.sim{display:grid;grid-template-columns:7fr 5fr;border:1px solid var(--line);border-top:0}
+.pane{padding:24px;min-width:0}
+.pane+.pane{border-left:1px solid var(--line);background:var(--surface)}
+.pane-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:16px}
+.link{background:none;border:0;font:500 .88rem var(--sans);color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px;cursor:pointer}
+#thread{height:390px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding-right:6px}
+.msg{max-width:84%;padding:11px 14px;border-radius:6px;font-size:.94rem;white-space:pre-line;flex-shrink:0}
+.msg.them{align-self:flex-end;background:var(--ink);color:var(--bg)}
+.msg.us{align-self:flex-start;background:var(--surface);border:1px solid var(--line)}
+.msg .ph{display:block;margin-top:8px;padding:6px 9px;border:1px dashed var(--accent);border-radius:2px}
+#choices{border-top:1px solid var(--line);margin-top:16px;padding-top:16px;display:flex;flex-wrap:wrap;gap:8px;min-height:62px;align-content:flex-start}
+#choices .btn{font-weight:500;padding:8px 13px}
+#choices input{flex:1;min-width:180px;font:400 1rem var(--sans);padding:8px 12px;border:1px solid var(--soft);border-radius:3px;background:#FFFDF8;color:var(--ink)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:0 16px;font-size:.9rem;margin-bottom:24px}
+dt,dd{padding:7px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--soft)}dd{font-weight:600;text-align:right;overflow-wrap:anywhere}
+#log{list-style:none;font-size:.88rem;max-height:230px;overflow-y:auto}
+#log li{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+#log time{color:var(--soft);font-variant-numeric:tabular-nums}
+.queue{margin-top:40px}
+.queue h3{margin-bottom:12px}
+.note{font-size:.88rem;color:var(--soft);margin-top:14px;max-width:62em}
+.split{display:grid;grid-template-columns:4fr 8fr;gap:56px}
+.split p{color:var(--soft)}
+.rows{list-style:none;border-top:1px solid var(--ink)}
+.rows li{display:grid;gap:20px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.faq li{grid-template-columns:1fr auto}
+.faq small{display:block;font-size:.9rem;color:var(--soft)}
+.index li{grid-template-columns:56px 1fr 2fr}
+.index .n{font:400 1.35rem var(--serif)}
+.controls{border-top:1px solid var(--ink)}
+.ctl{padding:18px 0;border-bottom:1px solid var(--line)}
+.ctl .top{display:flex;justify-content:space-between;gap:16px;align-items:center}
+.ctl label{font-weight:600}
+.ctl input[type=number]{width:96px;font:500 1rem var(--sans);padding:6px 8px;border:1px solid var(--soft);border-radius:3px;background:#FFFDF8;color:var(--ink);text-align:right}
+.ctl input[type=range]{width:100%;margin-top:12px;accent-color:var(--accent)}
+.est{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:start}
+.result{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:28px;position:sticky;top:20px}
+.big{font:400 clamp(3.2rem,7vw,5rem)/1 var(--serif);margin:8px 0 24px;font-variant-numeric:tabular-nums}
+.result dl{margin-bottom:16px}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:.85rem;color:var(--soft)}
+@media (max-width:860px){
+.hero>div{grid-column:1/-1}.hero{padding-top:52px;padding-bottom:52px}
+.sim,.split,.est{grid-template-columns:1fr}.split,.est{gap:32px}
+.pane+.pane{border-left:0;border-top:1px solid var(--line)}
+.result{position:static}
+.index li{grid-template-columns:44px 1fr}.index li span:last-child{grid-column:2}
+section{padding:52px 0}
+table.stack thead{position:absolute;left:-9999px}
+table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:100%}
+table.stack tr{border-bottom:1px solid var(--ink);padding:10px 0}
+table.stack td{border:0;padding:5px 0}
+table.stack td::before{content:attr(data-label);display:block;font-weight:400;font-size:.82rem;color:var(--soft)}
+}
+@media (max-width:520px){.wrap{padding:0 18px}.pane{padding:16px}.faq li{grid-template-columns:1fr}.faq li button{justify-self:start}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+<a class="brand" href="#top">Harley Street Dental Clinic</a>
+<nav aria-label="Sections"><a href="#prototype">Prototype</a><a href="#fees">Fees</a><a href="#estimator">Estimator</a><a href="#rollout">Rollout</a></nav>
+</div></header>
+
+<main id="top">
+<div class="wrap hero"><div>
+<h1>A toothache and a fee question should not wait on the same phone line</h1>
+<p>Your site says “Call now. Same-day availability when clinically appropriate.” This concept sorts WhatsApp messages, answers routine fee questions and takes bookings, so reception can give its attention to patients who need a person.</p>
+<div class="actions"><a class="btn" href="#prototype">Try the three scenarios</a><a class="btn ghost" href="#estimator">Enter your numbers</a></div>
+</div></div>
+
+<section aria-labelledby="h-route"><div class="wrap">
+<h2 id="h-route">Where each enquiry goes</h2>
+<table class="stack">
+<thead><tr><th scope="col">Request</th><th scope="col">Channel</th><th scope="col">Response</th></tr></thead>
+<tbody>
+<tr><td data-label="Request">Pain or dental emergency</td><td data-label="Channel">WhatsApp, phone</td><td data-label="Response">Safety questions first, then a same-day slot or a flagged call-back for clinical review</td></tr>
+<tr><td data-label="Request">Fees and financing</td><td data-label="Channel">WhatsApp, web enquiry</td><td data-label="Response">Approved wording only, with a consultation booking link</td></tr>
+<tr><td data-label="Request">New appointment</td><td data-label="Channel">WhatsApp, website</td><td data-label="Response">Patient picks treatment and slot; staff receive the booking</td></tr>
+<tr><td data-label="Request">Clinical advice, complaints, anything unclear</td><td data-label="Channel">Any</td><td data-label="Response">Passed to a named member of staff with the conversation attached</td></tr>
+</tbody>
+</table>
+</div></section>
+
+<section id="prototype" aria-labelledby="h-proto"><div class="wrap">
+<h2 id="h-proto">Play the patient</h2>
+<div class="tabs" role="tablist" aria-label="Scenarios">
+<button role="tab" data-s="A" aria-selected="true">A. Emergency pain</button>
+<button role="tab" data-s="B" aria-selected="false">B. Fees and finance</button>
+<button role="tab" data-s="C" aria-selected="false">C. Self-serve booking</button>
+</div>
+<div class="sim">
+<div class="pane">
+<div class="pane-head"><h3 id="title">WhatsApp</h3><button class="link" id="reset">Restart scenario</button></div>
+<div id="thread" aria-live="polite"></div>
+<div id="choices"></div>
+</div>
+<div class="pane">
+<div class="pane-head"><h3>Workflow log</h3></div>
+<dl id="record"></dl>
+<ol id="log"></ol>
+</div>
+</div>
+<div class="queue">
+<h3>Staff queue</h3>
+<table class="stack">
+<thead><tr><th scope="col">Patient</th><th scope="col">Received</th><th scope="col">Detail</th><th scope="col">Staff action</th></tr></thead>
+<tbody id="queue"><tr id="empty"><td colspan="4" style="font-weight:400">Finish a scenario to see what reception receives.</td></tr></tbody>
+</table>
+<p class="note">Demonstration only: nothing is sent or stored. Slots are examples and triage rules are drafts for your clinicians to approve.</p>
+</div>
+</div></section>
+
+<section id="fees" aria-labelledby="h-fees"><div class="wrap split">
+<div>
+<h2 id="h-fees">Fee and financing questions</h2>
+<p>The responder repeats only wording your team has signed off. It does not estimate a price or judge eligibility for credit.</p>
+</div>
+<ul class="rows faq">
+<li><div>How much is a dental implant?<small>Answered from your approved fee list</small></div><button class="link" data-faq="0">Ask in prototype</button></li>
+<li><div>Can I pay monthly?<small>Answered with your approved finance wording</small></div><button class="link" data-faq="1">Ask in prototype</button></li>
+<li><div>Will I be accepted for finance?<small>Handed to staff</small></div><button class="link" data-faq="2">Ask in prototype</button></li>
+<li><div>Which treatment is right for me?<small>Handed to a consultation, never answered by the bot</small></div><button class="link" data-faq="3">Ask in prototype</button></li>
+</ul>
+</div></section>
+
+<section aria-labelledby="h-serv"><div class="wrap">
+<h2 id="h-serv">One front door for five services</h2>
+<ol class="rows index">
+<li><span class="n">01</span><h3>Implants</h3><span>Fee questions answered, consultation booked</span></li>
+<li><span class="n">02</span><h3>Cosmetics</h3><span>Treatment interest noted before the consultation</span></li>
+<li><span class="n">03</span><h3>Orthodontics</h3><span>New and existing patients separated at the first message</span></li>
+<li><span class="n">04</span><h3>Hygiene</h3><span>Self-serve booking into open diary slots</span></li>
+<li><span class="n">05</span><h3>Emergency care</h3><span>Safety questions, then same-day slot or clinical call-back</span></li>
+</ol>
+</div></section>
+
+<section id="estimator" aria-labelledby="h-est"><div class="wrap">
+<h2 id="h-est">Hours returned to the front desk</h2>
+<div class="est">
+<div class="controls" id="controls"></div>
+<div class="result" aria-live="polite">
+<div>Estimated staff hours returned per week</div>
+<div class="big" id="hours"></div>
+<dl>
+<dt>Current handling time per week</dt><dd id="now"></dd>
+<dt>Staff time value per week</dt><dd id="value"></dd>
+<dt>Returned time against opening hours</dt><dd id="pct"></dd>
+<dt>Enquiries per opening hour</dt><dd id="rate"></dd>
+</dl>
+<p class="note" id="formula"></p>
+<p class="note">An editable estimate, not clinic data or a promised result. It excludes software and setup costs.</p>
+</div>
+</div>
+</div></section>
+
+<section id="rollout" aria-labelledby="h-roll"><div class="wrap">
+<h2 id="h-roll">Live in 14 days, one automation at a time</h2>
+<table class="stack">
+<thead><tr><th scope="col">Automation</th><th scope="col">Days</th><th scope="col">Owner</th><th scope="col">Go-live check</th><th scope="col">Rollback step</th></tr></thead>
+<tbody>
+<tr><td data-label="Automation">FAQ responder</td><td data-label="Days">1 to 4</td><td data-label="Owner">Practice manager</td><td data-label="Go-live check">Every fee and finance answer signed off; unknown questions reach staff</td><td data-label="Rollback step">Turn off auto-replies; messages go to the reception inbox</td></tr>
+<tr><td data-label="Automation">Self-serve booking</td><td data-label="Days">5 to 9</td><td data-label="Owner">Reception lead</td><td data-label="Go-live check">Test bookings appear correctly in the diary with no double booking</td><td data-label="Rollback step">Remove the booking link and return to phone booking</td></tr>
+<tr><td data-label="Automation">WhatsApp triage</td><td data-label="Days">10 to 14</td><td data-label="Owner">Clinical lead</td><td data-label="Go-live check">Red-flag test messages all escalate; out-of-hours advice approved</td><td data-label="Rollback step">Replace triage with a fixed “please call” message and urgent care advice</td></tr>
+</tbody>
+</table>
+<p class="note">Before any patient data is handled: agree consent wording, retention, access and a data protection impact assessment under UK GDPR.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">Independent concept prepared for Harley Street Dental Clinic. Not affiliated.</div></footer>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var thread=$('thread'),choices=$('choices'),current='A',rec={};
+function el(tag,text,cls){var e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+function time(){return new Date().toLocaleTimeString('en-GB')}
+function msg(who,text,holder){var m=el('div',text,'msg '+who);if(holder)m.appendChild(el('span',holder,'ph'));thread.appendChild(m);thread.scrollTop=thread.scrollHeight}
+function them(t){msg('them',t)}
+function us(t,h){msg('us',t,h)}
+function log(t){var li=el('li');li.appendChild(el('time',time()));li.appendChild(el('span',t));$('log').appendChild(li);$('log').scrollTop=$('log').scrollHeight}
+function record(o){for(var k in o)rec[k]=o[k];var d=$('record');d.textContent='';for(var j in rec){d.appendChild(el('dt',j));d.appendChild(el('dd',rec[j]))}}
+function ask(list){choices.textContent='';list.forEach(function(c,i){var b=el('button',c[0],'btn ghost');b.onclick=function(){choices.textContent='';c[1]();var f=choices.querySelector('button,input');if(f)f.focus({preventScroll:true})};choices.appendChild(b)})}
+function queue(patient,detail,action){var e=$('empty');if(e)e.remove();var tr=el('tr');[['Patient',patient],['Received',time()],['Detail',detail],['Staff action',action]].forEach(function(c){var td=el('td',c[1]);td.setAttribute('data-label',c[0]);tr.appendChild(td)});$('queue').prepend(tr);log('Sent to staff queue')}
+function done(extra){ask((extra||[]).concat([['Start again',function(){start(current)}]]))}
+
+function emergency(){
+them("Hi, I've had a bad toothache since last night. Can someone see me?");
+us("Sorry you're in pain. First, do you have any of these: difficulty breathing or swallowing, swelling spreading to your eye or neck, bleeding that will not stop, or a recent blow to the head?");
+record({Intent:'Emergency pain',Channel:'WhatsApp',Priority:'Screening',Status:'Red-flag check'});
+log('Message classified as possible dental emergency');
+ask([['No, none of those',function(){
+them('No, none of those.');log('Red flags: none reported');
+us('Thank you. How bad is the pain from 0 to 10, and do you have any swelling or fever?');
+ask([['8, some swelling',function(){
+them("About 8. My gum is a bit swollen.");log('Pain 8/10, local swelling reported');
+record({Priority:'Same day',Status:'Offering slot'});
+us("A clinician should see you today. These times are open. If swelling spreads or you struggle to swallow or breathe, call 999 or go to A&E.");
+ask(['14:30','17:15'].map(function(t){return ['Today '+t,function(){
+them('Today at '+t+', please.');us('Held for you: today at '+t+'. A clinician will review your answers and we will contact you if anything changes.');
+record({Status:'Slot held',Slot:'Today '+t});log('Same-day slot held, pending clinical review');
+queue('WhatsApp patient A','Pain 8/10, local swelling. Today '+t,'Clinician to review and confirm');done()}]}));
+}],['3, comes and goes',function(){
+them('Maybe a 3. It comes and goes, no swelling.');log('Pain 3/10, no swelling or fever reported');
+record({Priority:'Routine review',Status:'Call-back flagged'});
+us('Thank you. A member of the clinical team will review this and call you back. If it gets worse or you develop swelling, message or call us straight away.');
+queue('WhatsApp patient A','Intermittent pain 3/10, no swelling','Clinical call-back');done()}]]);
+}],['Yes, one of those',function(){
+them('Yes, the swelling is spreading towards my eye.');
+us("Please go to A&E now or call 999. Do not wait for a dental appointment. I have also alerted the clinic so someone can follow up.");
+record({Priority:'Urgent escalation',Status:'Directed to A&E / 999'});log('Red flag reported: automated booking stopped');
+queue('WhatsApp patient A','Spreading swelling. Advised 999 or A&E','Call patient now');done()}]]);
+}
+
+var faqs=[
+['How much is a dental implant?','The fee depends on your assessment, so you receive a written quote after a consultation.','[Your approved implant fee wording appears here]','Fee answered from locked FAQ'],
+['Can I pay monthly?','Here is the clinic’s current information on payment options.','[Your approved finance wording appears here]','Finance answered from locked FAQ'],
+['Will I be accepted for finance?','I can’t assess that. A member of the team will contact you to explain the next step.',null,'Eligibility question: handed to staff'],
+['Which treatment is right for me?','A dentist needs to examine you before advising. You can book a consultation below.',null,'Clinical advice: not answered by bot']
+];
+function askFaq(i){
+var f=faqs[i];them(f[0]);us(f[1],f[2]);log(f[3]);
+record({Intent:'Fees and financing',Channel:'WhatsApp',Status:i===2?'With staff':'Answered','Answer source':i<2?'Locked FAQ':'Hand-off rule'});
+if(i===2)queue('WhatsApp patient B','Asked about finance acceptance','Reply about finance process');
+var list=faqs.map(function(x,n){return [x[0],function(){askFaq(n)}]}).filter(function(x,n){return n!==i});
+list.unshift(['Book a consultation',function(){log('Booking link opened from FAQ');start('C','Implants')}]);
+ask(list);
+}
+function fees(){
+us('Hello. You can ask about fees or payment options.');
+record({Intent:'Fees and financing',Channel:'WhatsApp',Status:'Waiting for question'});log('FAQ responder ready');
+ask(faqs.map(function(x,n){return [x[0],function(){askFaq(n)}]}));
+}
+
+function slots(){
+var out=[],d=new Date(),times=['09:30','12:00','16:45'];
+while(out.length<3){d.setDate(d.getDate()+1);if(d.getDay()%6)out.push(d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+', '+times[out.length])}
+return out;
+}
+function booking(pre){
+record({Intent:'New booking',Channel:'Website or WhatsApp',Status:'Choosing treatment'});log('Booking flow opened');
+function pick(t){
+them(t);record({Treatment:t,Status:'Choosing slot'});log('Treatment selected: '+t);
+us('Choose a time for your '+t.toLowerCase()+' appointment.');
+ask(slots().map(function(s){return [s,function(){
+them(s);record({Slot:s,Status:'Awaiting confirmation'});log('Slot selected');
+us('What name should the booking be under?');
+var input=el('input');input.placeholder='Your name';input.maxLength=40;input.setAttribute('aria-label','Name for the booking');
+var go=el('button','Confirm booking','btn');
+function confirm(){var n=input.value.trim();if(!n){input.focus();input.placeholder='Please enter a name';return}
+choices.textContent='';them(n+'. Please confirm.');us('Booked, '+n+': '+t+' on '+s+'. Reply here if you need to change it.');
+record({Status:'Confirmed'});log('Booking confirmed to patient');queue(n,t+', '+s,'Add to diary and check patient record');done()}
+go.onclick=confirm;input.onkeydown=function(e){if(e.key==='Enter')confirm()};
+choices.textContent='';choices.appendChild(input);choices.appendChild(go);input.focus({preventScroll:true});
+}]}));
+}
+var list=['Implant consultation','Cosmetic consultation','Orthodontic consultation','Hygiene','Emergency care'];
+if(pre==='Implants'){us('Let’s book your consultation.');pick('Implant consultation');return}
+us('What would you like to book?');
+ask(list.map(function(t){return [t,function(){
+if(t==='Emergency care'){them(t);log('Emergency chosen: routed to triage');start('A')}else pick(t);
+}]}));
+}
+
+function start(s,pre){
+current=s;rec={};thread.textContent='';$('log').textContent='';choices.textContent='';$('record').textContent='';
+document.querySelectorAll('[role=tab]').forEach(function(b){b.setAttribute('aria-selected',b.dataset.s===s)});
+$('title').textContent=s==='C'?'Online booking':'WhatsApp';
+if(s==='A')emergency();else if(s==='B')fees();else booking(pre);
+thread.scrollTop=thread.scrollHeight;
+}
+document.querySelectorAll('[role=tab]').forEach(function(b){b.onclick=function(){start(b.dataset.s)}});
+$('reset').onclick=function(){start(current)};
+document.querySelectorAll('[data-faq]').forEach(function(b){b.onclick=function(){start('B');askFaq(+b.dataset.faq);$('prototype').scrollIntoView()}});
+start('A');
+
+var ctl=[
+['enq','Weekly enquiries',0,1000,5,150],
+['min','Minutes per call',1,20,.5,4],
+['cost','Staff hourly cost (£)',10,60,.5,16],
+['open','Hours of operation per week',10,100,1,50],
+['share','Enquiries handled without staff (%)',0,90,5,30]
+];
+var val={};
+ctl.forEach(function(c){
+var id=c[0],box=el('div',null,'ctl'),top=el('div',null,'top'),lab=el('label',c[1]),num=el('input'),rng=el('input');
+lab.htmlFor='n-'+id;
+num.type='number';rng.type='range';num.id='n-'+id;rng.setAttribute('aria-label',c[1]+' slider');
+[num,rng].forEach(function(i){i.min=c[2];i.max=c[3];i.step=c[4];i.value=c[5]});
+val[id]=c[5];
+rng.oninput=function(){num.value=rng.value;val[id]=+rng.value;calc()};
+num.oninput=function(){if(num.value==='')return;val[id]=Math.min(c[3],Math.max(c[2],+num.value));rng.value=val[id];calc()};
+num.onchange=function(){num.value=val[id]};
+top.appendChild(lab);top.appendChild(num);box.appendChild(top);box.appendChild(rng);$('controls').appendChild(box);
+});
+function f(n){return n.toLocaleString('en-GB',{maximumFractionDigits:1})}
+function calc(){
+var total=val.enq*val.min/60,back=total*val.share/100;
+$('hours').textContent=f(back);
+$('now').textContent=f(total)+' hours';
+$('value').textContent='£'+Math.round(back*val.cost).toLocaleString('en-GB');
+$('pct').textContent=f(back/val.open*100)+'%';
+$('rate').textContent=f(val.enq/val.open);
+$('formula').textContent=f(val.enq)+' enquiries × '+f(val.min)+' minutes × '+f(val.share)+'% ÷ 60 = '+f(back)+' hours.';
+}
+calc();
+})();
+</script>
+</body>
+</html>
