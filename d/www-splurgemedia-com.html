@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Splurge Media | Website + AI Automation Concept</title>
+<style>
+:root{--ink:#14112b;--muted:#5d5a75;--violet:#6a3cff;--pink:#ff4f8b;--paper:#faf9ff;--line:#e7e3f6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
+.wrap{max-width:1100px;margin:auto;padding:0 24px}
+a{color:inherit;text-decoration:none}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:12px}
+.logo{font-weight:800;font-size:1.3rem;letter-spacing:-.5px}
+.logo span{color:var(--pink)}
+.btn{display:inline-block;background:linear-gradient(100deg,var(--violet),var(--pink));color:#fff;font-weight:700;padding:13px 24px;border-radius:40px;border:0;cursor:pointer;font-size:1rem;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(106,60,255,.3)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:56px 0 80px}
+.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:.78rem;font-weight:700;color:var(--violet)}
+h1{font-size:clamp(2.3rem,5.5vw,4rem);line-height:1.07;letter-spacing:-2px;margin:14px 0 20px}
+h1 em{font-style:normal;background:linear-gradient(100deg,var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:1.15rem;color:var(--muted);margin-bottom:28px;max-width:560px}
+.link{margin-left:18px;font-weight:700;border-bottom:2px solid var(--pink);white-space:nowrap}
+.panel{background:var(--ink);color:#fff;border-radius:24px;padding:28px;box-shadow:0 30px 60px rgba(20,17,43,.25)}
+.panel small{color:#aaa5cc}
+.step{display:flex;gap:14px;align-items:center;background:#221d45;border-radius:14px;padding:13px 16px;margin-top:12px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--pink);flex:none;animation:pulse 3s infinite}
+.step:nth-of-type(2) .dot{animation-delay:.6s}.step:nth-of-type(3) .dot{animation-delay:1.2s}.step:nth-of-type(4) .dot{animation-delay:1.8s}
+@keyframes pulse{0%,100%{opacity:.3}30%{opacity:1;box-shadow:0 0 0 6px rgba(255,79,139,.2)}}
+section{padding:72px 0}
+h2{font-size:clamp(1.7rem,3.5vw,2.5rem);letter-spacing:-1px;line-height:1.2;margin:8px 0 36px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px}
+.num{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#efeaff;color:var(--violet);font-weight:800;margin-bottom:18px}
+h3{font-size:1.2rem;line-height:1.3;margin-bottom:10px}
+.card p{color:var(--muted)}
+.dark{background:var(--ink);color:#fff}
+.dark .eyebrow{color:#ff8db4}
+.dark .card{background:#211c42;border-color:#342e62}
+.dark .card p{color:#c6c2e0}
+.flow{margin-top:20px;padding-top:16px;border-top:1px solid #3b3570;font-size:.9rem;color:#ff8db4;font-weight:600}
+.cta{background:linear-gradient(120deg,var(--violet),#b443d8,var(--pink));color:#fff;border-radius:28px;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.cta h2{margin:0 0 14px}
+form{display:grid;gap:12px}
+input,select{width:100%;padding:13px 16px;border-radius:12px;border:0;font:inherit;color:var(--ink);background:#fff}
+form .btn{background:var(--ink)}
+#msg{font-weight:700;min-height:1.6em}
+footer{text-align:center;padding:36px 24px;color:var(--muted);font-size:.85rem}
+@media(max-width:820px){.hero,.grid,.cta{grid-template-columns:1fr}.cta{padding:30px 22px}nav .btn{padding:9px 16px;font-size:.85rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dot{animation:none}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <nav>
+    <div class="logo">Splurge Media<span>.</span></div>
+    <a class="btn" href="#contact">Plan my campaign</a>
+  </nav>
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Digital marketing agency · Clark, NJ</p>
+      <h1>Turn attention into <em>real leads.</em></h1>
+      <p class="lead">Paid campaigns, ad creative, email marketing and lead generation, connected so every click has somewhere to go next.</p>
+      <a class="btn" href="#contact">Start the conversation</a>
+      <a class="link" href="#ideas">See automation ideas</a>
+    </div>
+    <div class="panel" aria-label="Illustrative lead journey">
+      <strong>A connected lead journey</strong><br><small>Illustrative workflow, not live data</small>
+      <div class="step"><i class="dot"></i><div>Ad catches the eye<br><small>Paid campaign + creative</small></div></div>
+      <div class="step"><i class="dot"></i><div>Visitor raises a hand<br><small>Focused landing page</small></div></div>
+      <div class="step"><i class="dot"></i><div>Follow-up goes out<br><small>Triggered email</small></div></div>
+      <div class="step"><i class="dot"></i><div>Sales gets the context<br><small>Qualified lead handoff</small></div></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="wrap">
+  <p class="eyebrow">Why it works together</p>
+  <h2>One plan from first impression to follow-up</h2>
+  <div class="grid">
+    <article class="card"><div class="num">1</div><h3>Ads and creative in step</h3><p>Targeting and visuals are planned together, so campaign learnings shape the next round of creative.</p></article>
+    <article class="card"><div class="num">2</div><h3>Leads that don't sit idle</h3><p>Landing pages and email sequences give new inquiries a clear, timely next step while interest is fresh.</p></article>
+    <article class="card"><div class="num">3</div><h3>Reporting you can act on</h3><p>See how campaigns connect to inquiries, and decide where the next dollar should go.</p></article>
+  </div>
+</section>
+
+<section class="dark" id="ideas">
+  <div class="wrap">
+    <p class="eyebrow">For the Splurge Media team</p>
+    <h2>Automation ideas for you</h2>
+    <div class="grid">
+      <article class="card"><h3>Creative variation studio</h3><p>AI drafts headline, copy and concept variations from a client brief and past winners. Your team edits and approves before anything launches.</p><div class="flow">Brief → Drafts → Review → Test</div></article>
+      <article class="card"><h3>Campaign watchdog and recaps</h3><p>Daily checks flag unusual spend, cost per lead or tracking gaps across ad accounts, then draft plain-English client summaries.</p><div class="flow">Ad data → Alerts → Recap → Send</div></article>
+      <article class="card"><h3>Instant lead triage</h3><p>New form fills are sorted by fit, receive a tailored acknowledgment and reach the right client contact with a short summary.</p><div class="flow">Form → Qualify → Reply → Route</div></article>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="contact">
+  <div class="cta">
+    <div>
+      <h2>Ready for your next campaign?</h2>
+      <p>Tell us your goal and we'll map out a starting point across ads, creative, email and lead capture.</p>
+    </div>
+    <form id="form">
+      <input type="text" placeholder="Your name" aria-label="Your name" required>
+      <input type="email" placeholder="Work email" aria-label="Work email" required>
+      <select aria-label="Main goal" required>
+        <option value="">What's your main goal?</option>
+        <option>More qualified leads</option>
+        <option>Better paid campaigns</option>
+        <option>Fresh ad creative</option>
+        <option>Stronger email marketing</option>
+      </select>
+      <button class="btn" type="submit">Request a strategy chat</button>
+      <p id="msg" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>Concept demo - not affiliated with Splurge Media</footer>
+
+<script>
+document.getElementById('form').addEventListener('submit',function(e){
+  e.preventDefault();
+  this.reset();
+  document.getElementById('msg').textContent='Demo only: nothing was sent or stored.';
+});
+</script>
+</body>
+</html>
