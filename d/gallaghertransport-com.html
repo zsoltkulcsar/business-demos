@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallagher Transport | Freight Forwarding & Customs Clearance (Concept Demo)</title>
+<style>
+:root{--navy:#0b1f33;--blue:#13456b;--orange:#f0702a;--bg:#f5f7fa;--text:#24313f;--muted:#5d6b7a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--bg);line-height:1.6}
+.wrap{max-width:1100px;margin:auto;padding:0 22px}
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5}
+header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:68px;gap:12px}
+.logo{font-weight:800;letter-spacing:.5px}
+.logo span{color:var(--orange)}
+a{color:inherit}
+.btn{display:inline-block;background:var(--orange);color:#1b0d03;font-weight:700;padding:12px 22px;border-radius:8px;text-decoration:none;border:0;cursor:pointer;font-size:1rem;font-family:inherit}
+.btn:hover{filter:brightness(1.08)}
+.ghost{background:transparent;color:#fff;border:1px solid #ffffff66}
+.hero{background:radial-gradient(circle at 85% 15%,#1d6a96 0,transparent 45%),linear-gradient(140deg,var(--navy),var(--blue));color:#fff;padding:80px 0 90px}
+.grid2{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center}
+.eyebrow{color:var(--orange);font-weight:700;text-transform:uppercase;letter-spacing:2px;font-size:.78rem}
+.hero .eyebrow{color:#ffb185}
+h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.12;margin:12px 0 18px}
+.hero p.lead{font-size:1.15rem;color:#d5e3ef;margin-bottom:28px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.card{background:#fff;color:var(--text);border-radius:16px;padding:26px;box-shadow:0 20px 50px #0004}
+.tag{font-size:.75rem;background:#fff0e7;color:#a3430c;padding:3px 10px;border-radius:20px;font-weight:700}
+.steps{list-style:none;margin-top:18px}
+.steps li{padding:0 0 18px 30px;position:relative;border-left:2px solid #d8e0e8;margin-left:8px}
+.steps li:last-child{border-color:transparent;padding-bottom:0}
+.steps li::before{content:"";position:absolute;left:-9px;top:4px;width:12px;height:12px;border-radius:50%;background:#d8e0e8;border:2px solid #fff}
+.steps li.done::before{background:#1f9d6b}
+.steps li.now::before{background:var(--orange);box-shadow:0 0 0 4px #f0702a33}
+.steps small{display:block;color:var(--muted)}
+section{padding:76px 0}
+h2{font-size:clamp(1.6rem,3.5vw,2.2rem);line-height:1.2;margin:8px 0 34px;color:var(--navy)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.box{background:#fff;border:1px solid #e1e7ee;border-radius:14px;padding:28px}
+.box h3{color:var(--navy);margin:14px 0 8px;line-height:1.3}
+.box p{color:var(--muted)}
+.icon{width:48px;height:48px;border-radius:12px;background:#e8f1f8;display:grid;place-items:center}
+.icon svg{width:26px;height:26px;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.alt{background:#fff}
+.alt .box{background:var(--bg);border-top:4px solid var(--orange)}
+.flow{margin-top:18px;font-size:.85rem;font-weight:600;color:var(--blue)}
+.cta{background:var(--navy);color:#fff}
+.cta h2{color:#fff;margin-bottom:16px}
+.cta p{color:#c6d6e4;margin-bottom:22px}
+form{display:grid;gap:12px}
+label{font-weight:600;font-size:.9rem;display:grid;gap:4px}
+input,select{width:100%;padding:11px;border:1px solid #c9d3dd;border-radius:8px;font:inherit;background:#fff}
+#msg{font-weight:600;color:#14724d}
+footer{background:#06131f;color:#8fa3b5;text-align:center;padding:24px;font-size:.85rem}
+@media(max-width:800px){.grid2,.grid3{grid-template-columns:1fr}.hero{padding:56px 0}section{padding:56px 0}header .ghost{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="logo">GALLAGHER <span>TRANSPORT</span></div>
+    <div class="actions">
+      <a class="btn ghost" href="#automation">Automation ideas</a>
+      <a class="btn" href="tel:+16509523803">650-952-3803</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap grid2">
+    <div>
+      <div class="eyebrow">San Francisco Bay Area · Global Logistics</div>
+      <h1>From booking to customs clearance, keep your cargo moving.</h1>
+      <p class="lead">Freight forwarding and customs brokerage for businesses shipping across borders, with a local team you can call.</p>
+      <div class="actions">
+        <a class="btn" href="#quote">Request a quote</a>
+        <a class="btn ghost" href="tel:+16509523803">Call 650-952-3803</a>
+      </div>
+    </div>
+    <div class="card" aria-label="Sample shipment tracker">
+      <span class="tag">SAMPLE TRACKER</span>
+      <h3 style="margin-top:10px">Import shipment #DEMO-1042</h3>
+      <ul class="steps">
+        <li class="done"><b>Booked</b><small>Cargo details confirmed</small></li>
+        <li class="done"><b>In transit</b><small>Departed origin port</small></li>
+        <li class="now"><b>Customs preparation</b><small>Waiting on packing list</small></li>
+        <li><b>Delivery</b><small>Scheduled after release</small></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Why it matters</div>
+    <h2>A simpler way to ship internationally</h2>
+    <div class="grid3">
+      <article class="box">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 17l2 3h14l2-6H3zM6 14V8h5v6M11 14V5h6v9"/></svg></div>
+        <h3>One partner for freight and customs</h3>
+        <p>Coordinate transportation and clearance together, with fewer handoffs and a clear point of contact.</p>
+      </article>
+      <article class="box">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 14l2 2 4-4"/></svg></div>
+        <h3>Paperwork prepared with care</h3>
+        <p>Know which documents are needed early, so questions can be resolved before cargo reaches the border.</p>
+      </article>
+      <article class="box">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 21s7-6 7-12a7 7 0 10-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
+        <h3>Bay Area base, global reach</h3>
+        <p>Work with a San Francisco Bay Area broker to plan imports and exports around the world.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="automation">
+  <div class="wrap">
+    <div class="eyebrow">For the Gallagher Transport team</div>
+    <h2>Automation ideas for you</h2>
+    <div class="grid3">
+      <article class="box">
+        <span class="tag">IDEA 1</span>
+        <h3>AI document intake</h3>
+        <p>Read commercial invoices, packing lists and bills of lading, pre-fill entry data, and flag mismatches or missing fields for a licensed broker to review.</p>
+        <div class="flow">Upload → Extract → Broker review</div>
+      </article>
+      <article class="box">
+        <span class="tag">IDEA 2</span>
+        <h3>Proactive shipment updates</h3>
+        <p>Send customers milestone notices and document reminders automatically, and alert staff when a hold or storage deadline needs attention.</p>
+        <div class="flow">Milestone → Notify → Escalate</div>
+      </article>
+      <article class="box">
+        <span class="tag">IDEA 3</span>
+        <h3>Smart quote assistant</h3>
+        <p>Collect route, cargo and timing details online at any hour, then hand your team a complete request and a draft reply to approve.</p>
+        <div class="flow">Inquiry → Qualify → Approve quote</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="quote">
+  <div class="wrap grid2">
+    <div>
+      <h2>Have a shipment coming up?</h2>
+      <p>Tell us the basics, or talk it through with someone by phone.</p>
+      <a class="btn" href="tel:+16509523803">Call 650-952-3803</a>
+    </div>
+    <form class="card" id="form">
+      <label>Service
+        <select><option>Freight forwarding</option><option>Customs clearance</option><option>Both</option></select>
+      </label>
+      <label>Origin<input required placeholder="City or port"></label>
+      <label>Destination<input required placeholder="City or port"></label>
+      <label>Cargo<input required placeholder="What are you shipping?"></label>
+      <button class="btn" type="submit">Preview quote request</button>
+      <div id="msg" role="status"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>Concept demo - not affiliated with Gallagher Transport</footer>
+
+<script>
+document.getElementById('form').addEventListener('submit',function(e){
+  e.preventDefault();
+  document.getElementById('msg').textContent='Demo only: nothing was sent. On a live site, this request would go to the team for review.';
+});
+</script>
+</body>
+</html>
