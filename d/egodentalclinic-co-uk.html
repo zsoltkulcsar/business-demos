@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EGO Dental Clinic | Dental and beauty care in Westminster</title>
+<meta name="description" content="Dental, cosmetic, surgical, laser and beauty treatments in Westminster. Book online or call 020 7222 5902.">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F5F2EA;--ink:#1B1F1E;--surface:#EBE6D9;--rule:#CFC8B8;--accent:#2E5E57;
+--serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--sans)}
+h1{font-family:"Newsreader",serif;font-style:normal;font-weight:400;line-height:1.15;font-size:clamp(2.6rem,6.2vw,5rem);letter-spacing:-.015em}
+h2,h3,.name{font-family:var(--serif);font-weight:400;line-height:1.15}
+h2{font-size:clamp(1.9rem,3.4vw,2.7rem);margin-bottom:24px}
+h3{font-size:1.4rem;font-weight:500;margin-bottom:12px}
+a{color:var(--accent);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
+section{padding:72px 0;border-top:1px solid var(--rule);scroll-margin-top:12px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--paper);padding:8px;z-index:30}
+
+header{border-bottom:1px solid var(--rule)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px;flex-wrap:wrap}
+.brand{font:500 1.5rem/1.15 var(--serif);color:var(--ink);text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+nav details{position:relative}
+nav summary{cursor:pointer;list-style:none;padding:10px 0;font-weight:500;font-size:.95rem}
+nav summary::-webkit-details-marker{display:none}
+nav summary::after{content:" +";color:var(--accent)}
+nav details[open] summary::after{content:" \2212"}
+nav ul{position:absolute;top:100%;left:0;z-index:20;min-width:240px;list-style:none;background:var(--paper);border:1px solid var(--ink);border-radius:4px;padding:4px 16px}
+nav details:nth-last-child(-n+2) ul{left:auto;right:0}
+nav li+li{border-top:1px solid var(--rule)}
+nav li a{display:block;padding:10px 0;color:var(--ink);text-decoration:none;font-size:.95rem}
+nav li a:hover{color:var(--accent);text-decoration:underline}
+
+.hero{padding:88px 0 80px;align-items:end}
+.hero-copy{grid-column:1/8}
+.hero-copy p{margin-top:24px;max-width:33em;font-size:1.12rem}
+.hero-act{grid-column:9/13;border-top:1px solid var(--ink);padding-top:20px}
+.phone{display:block;font:400 2.4rem/1.15 var(--serif);color:var(--ink);text-decoration:none;margin-bottom:20px;white-space:nowrap}
+.btn{display:inline-block;background:var(--accent);color:var(--paper);border:1px solid var(--accent);border-radius:4px;padding:12px 22px;font:600 1rem/1.4 var(--sans);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--ink);border-color:var(--ink)}
+.btn.line{background:transparent;color:var(--accent)}
+.btn.line:hover{color:var(--paper);background:var(--accent)}
+.hero-act .btn{display:block;text-align:center;margin-bottom:12px}
+
+.desk{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);border:1px solid var(--ink);border-radius:6px;overflow:hidden}
+.desk form{padding:8px 28px 28px}
+.field{display:grid;grid-template-columns:170px minmax(0,1fr);gap:8px 20px;padding:20px 0;border:0;border-bottom:1px solid var(--rule);align-items:center}
+.field>label,.field>.lab{font-weight:600}
+select,input[type=number]{width:100%;font:400 1rem var(--sans);color:var(--ink);background:var(--paper);border:1px solid var(--ink);border-radius:2px;padding:10px 12px;min-height:46px}
+.opts{display:flex;flex-wrap:wrap;gap:8px 24px}
+.opts label{display:flex;align-items:center;gap:8px;cursor:pointer}
+input[type=radio]{accent-color:var(--accent);width:18px;height:18px}
+.urgent{margin-top:20px;border:1px solid var(--ink);border-radius:4px;padding:18px;background:var(--surface)}
+.urgent a{display:block;font:500 2rem/1.2 var(--serif);margin:4px 0}
+.actions{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap}
+.result{background:var(--surface);padding:28px;border-left:1px solid var(--rule)}
+.result .route{font:400 2rem/1.15 var(--serif);margin-bottom:20px}
+dl div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--rule)}
+dt{font-weight:600}
+.small{font-size:.9rem;margin-top:14px}
+[hidden]{display:none!important}
+
+table{width:100%;border-collapse:collapse;text-align:left}
+th,td{padding:16px 16px 16px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{border-bottom:1px solid var(--ink);font-weight:600;font-size:.95rem}
+.index td:first-child{width:56px;font-variant-numeric:tabular-nums}
+.index td:nth-child(2){width:32%;font-size:1.35rem}
+.index td:last-child{width:110px;text-align:right;padding-right:0}
+.route-link{background:none;border:0;color:var(--accent);font:600 1rem var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:2px 0}
+.index tbody tr:hover{background:var(--surface)}
+
+.left{grid-column:1/6}.right{grid-column:7/13}
+ol.visit{list-style:none;counter-reset:v}
+ol.visit li{counter-increment:v;display:grid;grid-template-columns:48px 1fr;padding:16px 0;border-top:1px solid var(--rule)}
+ol.visit li::before{content:counter(v,decimal-leading-zero);font-family:var(--serif);font-size:1.25rem;line-height:1.3}
+.faq details{border-top:1px solid var(--rule)}
+.faq details:last-child{border-bottom:1px solid var(--rule)}
+.faq summary{cursor:pointer;padding:18px 0;font:500 1.3rem/1.2 var(--serif)}
+.faq p{padding:0 0 18px;max-width:40em}
+
+.est-in{grid-column:1/7}.est-out{grid-column:8/13;align-self:start;background:var(--surface);padding:28px;border-radius:4px}
+.est-in .field{grid-template-columns:minmax(0,1fr) 130px}
+.figure{font:400 3.4rem/1.1 var(--serif);color:var(--accent);font-variant-numeric:tabular-nums}
+.est-out .figure+p{margin-bottom:24px}
+
+.roll td:first-child{width:130px;font-family:var(--serif);font-size:1.2rem}
+.roll td p+p{margin-top:8px}
+
+footer{border-top:1px solid var(--ink);padding:56px 0 32px}
+footer th{width:180px}
+.note{font-size:.85rem;margin-top:28px}
+
+@media (max-width:900px){
+ .hero-copy,.hero-act,.left,.right,.est-in,.est-out{grid-column:1/-1}
+ .hero{padding:52px 0}.hero-act,.right,.est-out{margin-top:40px}
+ .desk{grid-template-columns:1fr}.result{border-left:0;border-top:1px solid var(--ink)}
+ nav{width:100%;padding-bottom:10px;flex-direction:column;gap:0}
+ nav details{border-top:1px solid var(--rule)}
+ nav ul{position:static;border:0;padding:0 0 8px 14px}
+ .bar{padding-top:16px;gap:10px}
+}
+@media (max-width:640px){
+ .wrap{padding:0 18px}section{padding:52px 0}
+ .field,.est-in .field{grid-template-columns:1fr}
+ .desk form,.result{padding-left:18px;padding-right:18px}
+ .stack thead{position:absolute;left:-9999px}
+ .stack tr{display:block;padding:14px 0;border-bottom:1px solid var(--rule)}
+ .stack td,.stack tbody th{display:block;width:auto!important;border:0;padding:3px 0;text-align:left!important}
+ .stack td[data-l]::before{content:attr(data-l) ": ";font:600 .9rem var(--sans)}
+ footer th,footer td{display:block;width:auto;border:0;padding:4px 0}
+ footer tr{display:block;border-bottom:1px solid var(--rule);padding:10px 0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="#main">EGO Dental Clinic</a>
+  <nav aria-label="Main">
+   <details><summary>Dental</summary><ul>
+    <li><a href="#desk" data-pick="general">Check-up and hygiene</a></li>
+    <li><a href="#desk" data-pick="restorative">Fillings and crowns</a></li>
+    <li><a href="#desk" data-pick="nhs">NHS dental care</a></li>
+    <li><a href="#desk" data-pick="pain">Pain or swelling</a></li>
+   </ul></details>
+   <details><summary>Cosmetic</summary><ul>
+    <li><a href="#desk" data-pick="cosmetic">Cosmetic dentistry enquiry</a></li>
+   </ul></details>
+   <details><summary>Surgical and Laser</summary><ul>
+    <li><a href="#desk" data-pick="surgical">Surgical treatment</a></li>
+    <li><a href="#desk" data-pick="laser">Laser treatment</a></li>
+   </ul></details>
+   <details><summary>Beauty</summary><ul>
+    <li><a href="#desk" data-pick="beauty">Beauty treatment enquiry</a></li>
+   </ul></details>
+   <details><summary>Patient information</summary><ul>
+    <li><a href="#fees">NHS and private</a></li>
+    <li><a href="#visit">Before your visit</a></li>
+    <li><a href="#questions">Common questions</a></li>
+    <li><a href="#contact">Contact</a></li>
+   </ul></details>
+  </nav>
+ </div>
+</header>
+
+<main id="main">
+<div class="wrap grid hero">
+ <div class="hero-copy">
+  <h1>Dental and beauty care in Westminster</h1>
+  <p>General, cosmetic, surgical, laser and beauty treatments at a private practice. Tell us what you need and we will point you to the right way to book.</p>
+ </div>
+ <div class="hero-act">
+  <a class="phone" href="tel:+442072225902">020 7222 5902</a>
+  <a class="btn" href="https://egodentalclinic.co.uk" target="_blank" rel="noopener">Book online</a>
+  <a class="btn line" href="#desk">Find your booking route</a>
+ </div>
+</div>
+
+<section id="desk" aria-labelledby="desk-h">
+ <div class="wrap">
+  <h2 id="desk-h">Booking and quote desk</h2>
+  <div class="desk">
+   <form id="triage" novalidate>
+    <div class="field">
+     <label for="treatment">Treatment</label>
+     <select id="treatment">
+      <option value="">Choose a treatment</option>
+      <option value="general" data-route="book">Check-up and hygiene</option>
+      <option value="nhs" data-route="call">NHS dental care</option>
+      <option value="restorative" data-route="book">Fillings and crowns</option>
+      <option value="cosmetic" data-route="enquire">Cosmetic dentistry</option>
+      <option value="surgical" data-route="enquire">Surgical treatment</option>
+      <option value="laser" data-route="enquire">Laser treatment</option>
+      <option value="beauty" data-route="enquire">Beauty treatment</option>
+      <option value="pain" data-route="call">Pain or swelling</option>
+     </select>
+    </div>
+    <fieldset class="field" role="radiogroup" aria-label="Patient">
+     <span class="lab" aria-hidden="true">Patient</span>
+     <div class="opts">
+      <label><input type="radio" name="patient" value="New patient" checked>New</label>
+      <label><input type="radio" name="patient" value="Existing patient">Existing</label>
+     </div>
+    </fieldset>
+    <div class="field">
+     <label for="day">Preferred day</label>
+     <select id="day">
+      <option>First available</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option>
+     </select>
+    </div>
+    <fieldset class="field" role="radiogroup" aria-label="Urgency">
+     <span class="lab" aria-hidden="true">Urgency</span>
+     <div class="opts">
+      <label><input type="radio" name="urgency" value="Routine" checked>Routine</label>
+      <label><input type="radio" name="urgency" value="Pain or swelling">Pain or swelling</label>
+     </div>
+    </fieldset>
+    <div class="urgent" id="urgent" role="alert" hidden>
+     <strong>Please call the clinic now.</strong>
+     <a href="tel:+442072225902">020 7222 5902</a>
+     <span>This desk does not give clinical advice. In a life-threatening emergency, call 999.</span>
+    </div>
+    <div class="actions">
+     <button class="btn" type="submit">Show booking route</button>
+     <button class="btn line" type="reset">Clear</button>
+    </div>
+   </form>
+   <div class="result" aria-live="polite">
+    <h3>Suggested route</h3>
+    <p class="route" id="route">Choose a treatment to begin.</p>
+    <div id="detail" hidden>
+     <dl>
+      <div><dt>Treatment</dt><dd id="s-t"></dd></div>
+      <div><dt>Patient</dt><dd id="s-p"></dd></div>
+      <div><dt>Preferred day</dt><dd id="s-d"></dd></div>
+      <div><dt>Urgency</dt><dd id="s-u"></dd></div>
+     </dl>
+     <p id="next" class="small"></p>
+     <div class="actions">
+      <a class="btn" id="go" href="#">Continue</a>
+      <button class="btn line" type="button" id="copy">Copy summary</button>
+     </div>
+    </div>
+    <p class="small">Concept preview: nothing is sent or stored. The day is a preference, not a confirmed appointment.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="services" aria-labelledby="serv-h">
+ <div class="wrap">
+  <h2 id="serv-h">Treatments</h2>
+  <table class="index stack">
+   <thead><tr><th scope="col"><span aria-hidden="true">No.</span></th><th scope="col">Treatment</th><th scope="col">What it covers</th><th scope="col">Route</th></tr></thead>
+   <tbody>
+    <tr><td>01</td><td class="name">Check-up and hygiene</td><td>Routine examinations and cleaning appointments.</td><td><button class="route-link" data-pick="general">Book</button></td></tr>
+    <tr><td>02</td><td class="name">NHS dental care</td><td>NHS appointments, subject to current availability.</td><td><button class="route-link" data-pick="nhs">Call</button></td></tr>
+    <tr><td>03</td><td class="name">Fillings and crowns</td><td>Repairing and restoring damaged teeth.</td><td><button class="route-link" data-pick="restorative">Book</button></td></tr>
+    <tr><td>04</td><td class="name">Cosmetic dentistry</td><td>Changes to the appearance of teeth and smile.</td><td><button class="route-link" data-pick="cosmetic">Enquire</button></td></tr>
+    <tr><td>05</td><td class="name">Surgical treatment</td><td>Oral surgery, discussed at consultation.</td><td><button class="route-link" data-pick="surgical">Enquire</button></td></tr>
+    <tr><td>06</td><td class="name">Laser treatment</td><td>Laser-based procedures offered by the clinic.</td><td><button class="route-link" data-pick="laser">Enquire</button></td></tr>
+    <tr><td>07</td><td class="name">Beauty treatment</td><td>Non-dental appearance treatments.</td><td><button class="route-link" data-pick="beauty">Enquire</button></td></tr>
+    <tr><td>08</td><td class="name">Pain or swelling</td><td>Speak to the clinic directly.</td><td><button class="route-link" data-pick="pain">Call</button></td></tr>
+   </tbody>
+  </table>
+  <p class="small">Draft descriptions for the clinic to check against its current treatment list.</p>
+ </div>
+</section>
+
+<section id="fees" aria-labelledby="fees-h">
+ <div class="wrap">
+  <h2 id="fees-h">NHS and private</h2>
+  <table class="stack">
+   <thead><tr><th scope="col"><span hidden>Topic</span></th><th scope="col">NHS</th><th scope="col">Private</th></tr></thead>
+   <tbody>
+    <tr><th scope="row">Treatments</th><td data-l="NHS">Clinically necessary dental care.</td><td data-l="Private">General, cosmetic, surgical, laser and beauty treatments.</td></tr>
+    <tr><th scope="row">Charges</th><td data-l="NHS">Set NHS charge bands. Exemptions may apply.</td><td data-l="Private">Clinic price list. Ask for a quote before treatment.</td></tr>
+    <tr><th scope="row">How to start</th><td data-l="NHS">Call to check availability.</td><td data-l="Private">Book online, enquire or call.</td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<section id="visit" aria-label="Our approach and before your visit">
+ <div class="wrap grid">
+  <div class="left">
+   <h2>How we guide you</h2>
+   <p>Start with what you need, not with a long menu. Routine appointments go to online booking. Treatments that need a conversation go to an enquiry. Pain or swelling goes straight to the phone.</p>
+   <p style="margin-top:16px">Ask about options and costs before you agree to any treatment.</p>
+  </div>
+  <div class="right">
+   <h2>Before your visit</h2>
+   <ol class="visit">
+    <li>Check your appointment day and time.</li>
+    <li>Make a list of any medicines you take and health conditions to tell the dentist about.</li>
+    <li>If you are an NHS patient claiming an exemption, bring proof of it.</li>
+    <li>Note any questions about treatment or price.</li>
+    <li>If you need to change your appointment, call 020 7222 5902.</li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<section id="questions" aria-labelledby="q-h">
+ <div class="wrap grid">
+  <div class="left"><h2 id="q-h">Common questions</h2></div>
+  <div class="right faq">
+   <details><summary>How do I book?</summary><p>Use <a href="https://egodentalclinic.co.uk" target="_blank" rel="noopener">online booking</a>, or call 020 7222 5902. If you are unsure which to choose, use the <a href="#desk">booking desk</a>.</p></details>
+   <details><summary>How much will treatment cost?</summary><p>Private prices depend on the treatment. Send an enquiry or call for a quote. NHS treatment follows the NHS charge bands.</p></details>
+   <details><summary>I have pain or swelling. What should I do?</summary><p>Call the clinic on <a href="tel:+442072225902">020 7222 5902</a>. In a life-threatening emergency, call 999.</p></details>
+  </div>
+ </div>
+</section>
+
+<section id="estimator" aria-labelledby="est-h">
+ <div class="wrap">
+  <h2 id="est-h">Front desk time estimator</h2>
+  <p style="max-width:44em;margin-bottom:20px">The starting values are placeholders until the clinic supplies real figures. Change them to match your week.</p>
+  <div class="grid">
+   <div class="est-in">
+    <div class="field"><label for="n">Enquiries per week (placeholder)</label><input id="n" type="number" min="0" max="5000" value="60" inputmode="numeric"></div>
+    <div class="field"><label for="m">Minutes per enquiry (placeholder)</label><input id="m" type="number" min="0" max="120" step="0.5" value="5" inputmode="decimal"></div>
+    <div class="field"><label for="c">Hourly staff cost in £ (placeholder)</label><input id="c" type="number" min="0" max="500" step="0.5" value="15" inputmode="decimal"></div>
+    <div class="field"><label for="s">Share the desk could handle, % (assumption)</label><input id="s" type="number" min="0" max="100" value="50" inputmode="numeric"></div>
+   </div>
+   <div class="est-out" aria-live="polite">
+    <p class="figure" id="hours">2.5 hours</p>
+    <p>Staff time recoverable per week</p>
+    <p class="figure" id="cost">£163</p>
+    <p>Monthly staff cost of that time</p>
+    <p class="small">Enquiries × minutes × share ÷ 60, then × hourly cost × 52 ÷ 12. An estimate, not a guaranteed saving.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="rollout" aria-labelledby="roll-h">
+ <div class="wrap">
+  <h2 id="roll-h">14-day rollout</h2>
+  <table class="roll stack">
+   <thead><tr><th scope="col">Day</th><th scope="col">Task</th><th scope="col">Owner</th><th scope="col">Done when</th></tr></thead>
+   <tbody>
+    <tr><td>1 to 6</td><td data-l="Task"><p>Days 1 to 3: audit 80+ links and sample the enquiry log.</p><p>Days 4 to 6: rebuild navigation and service index.</p></td><td data-l="Owner">Studio, with practice manager</td><td data-l="Done when">Every old page is kept, merged or redirected, and the five menu groups are signed off.</td></tr>
+    <tr><td>7 to 12</td><td data-l="Task"><p>Days 7 to 9: wire triage desk to booking portal; clinical lead approves urgency routing.</p><p>Days 10 to 12: clinic approves pricing and FAQ answers.</p></td><td data-l="Owner">Studio, clinical lead and clinic</td><td data-l="Done when">Test bookings reach the portal, and urgency routing, prices and answers are approved in writing.</td></tr>
+    <tr><td>13 to 14</td><td data-l="Task">Staff training, soft launch, monitoring.</td><td data-l="Owner">Practice manager and studio</td><td data-l="Done when">Reception can handle desk summaries and the first enquiries have been reviewed.</td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+</main>
+
+<footer id="contact">
+ <div class="wrap">
+  <h2>Contact</h2>
+  <table>
+   <tbody>
+    <tr><th scope="row">Address</th><td>Westminster, London. Full street address to be confirmed by the clinic.</td></tr>
+    <tr><th scope="row">Phone</th><td><a href="tel:+442072225902">020 7222 5902</a></td></tr>
+    <tr><th scope="row">Hours</th><td>To be confirmed by the clinic. Please call to check.</td></tr>
+    <tr><th scope="row">Online</th><td><a href="https://egodentalclinic.co.uk" target="_blank" rel="noopener">egodentalclinic.co.uk</a></td></tr>
+   </tbody>
+  </table>
+  <p class="note">Independent concept prepared for EGO Dental Clinic — not affiliated.</p>
+ </div>
+</footer>
+
+<script>
+(function(){
+ var $=function(id){return document.getElementById(id)};
+ var form=$('triage'),sel=$('treatment'),shown=false,summary='';
+ function val(n){return form.querySelector('input[name="'+n+'"]:checked').value}
+ function setUrgency(v){form.querySelector('input[name="urgency"][value="'+v+'"]').checked=true}
+
+ function render(){
+  var urgent=val('urgency')==='Pain or swelling';
+  $('urgent').hidden=!urgent;
+  var opt=sel.options[sel.selectedIndex];
+  if(!urgent&&(!sel.value||!shown)){
+   $('detail').hidden=true;
+   $('route').textContent=sel.value?'Select "Show booking route".':'Choose a treatment to begin.';
+   return;
+  }
+  var route=urgent?'call':opt.getAttribute('data-route');
+  var name=sel.value?opt.text:'Not specified';
+  var isNew=val('patient')==='New patient';
+  var title,next,label,href;
+  if(route==='book'){
+   title='Book online';label='Open online booking';href='https://egodentalclinic.co.uk';
+   next=isNew?'Choose a new patient appointment in the booking portal.':'Sign in or find your details in the booking portal.';
+  }else if(route==='enquire'){
+   title='Send an enquiry';label='Visit enquiry page';href='https://egodentalclinic.co.uk';
+   next='Copy this summary into your enquiry so the team can reply with a quote or consultation time.';
+  }else{
+   title='Call the clinic';label='Call 020 7222 5902';href='tel:+442072225902';
+   next=urgent?'Call now rather than waiting for an online appointment.':'Ask the team about availability and have this summary to hand.';
+  }
+  $('route').textContent=title;
+  $('s-t').textContent=name;
+  $('s-p').textContent=val('patient');
+  $('s-d').textContent=$('day').value;
+  $('s-u').textContent=val('urgency');
+  $('next').textContent=next;
+  var go=$('go');go.textContent=label;go.href=href;
+  if(href.indexOf('http')===0){go.target='_blank';go.rel='noopener'}else{go.removeAttribute('target')}
+  $('detail').hidden=false;
+  $('copy').textContent='Copy summary';
+  summary='Route: '+title+'\nTreatment: '+name+'\nPatient: '+val('patient')+'\nPreferred day: '+$('day').value+'\nUrgency: '+val('urgency');
+ }
+
+ form.addEventListener('change',function(e){
+  if(e.target===sel){
+   if(sel.value==='pain')setUrgency('Pain or swelling');
+  }
+  if(e.target.name==='urgency'&&e.target.value==='Routine'&&sel.value==='pain')sel.value='';
+  render();
+ });
+ form.addEventListener('submit',function(e){
+  e.preventDefault();
+  if(!sel.value&&val('urgency')==='Routine'){$('route').textContent='Choose a treatment to begin.';sel.focus();return}
+  shown=true;render();
+ });
+ form.addEventListener('reset',function(){shown=false;setTimeout(render,0)});
+
+ $('copy').addEventListener('click',function(){
+  var b=this;
+  function fail(){b.textContent='Copy not available'}
+  if(navigator.clipboard){navigator.clipboard.writeText(summary).then(function(){b.textContent='Summary copied'},fail)}else fail();
+ });
+
+ var menus=document.querySelectorAll('nav details');
+ function closeMenus(except){menus.forEach(function(d){if(d!==except)d.open=false})}
+ menus.forEach(function(d){d.addEventListener('toggle',function(){if(d.open)closeMenus(d)})});
+ document.addEventListener('click',function(e){
+  if(!e.target.closest('nav'))closeMenus();
+  var p=e.target.closest('[data-pick]');
+  if(e.target.closest('nav a'))closeMenus();
+  if(!p)return;
+  sel.value=p.getAttribute('data-pick');
+  setUrgency(sel.value==='pain'?'Pain or swelling':'Routine');
+  shown=true;render();
+  if(p.tagName==='BUTTON'){$('desk').scrollIntoView();sel.focus({preventScroll:true})}
+ });
+ document.addEventListener('keydown',function(e){
+  if(e.key!=='Escape')return;
+  var open=document.querySelector('nav details[open]');
+  if(open){open.open=false;open.querySelector('summary').focus()}
+ });
+
+ function num(id,max){var v=parseFloat($(id).value);return isFinite(v)?Math.min(Math.max(v,0),max):0}
+ function estimate(){
+  var h=num('n',5000)*num('m',120)*(num('s',100)/100)/60;
+  var cost=h*num('c',500)*52/12;
+  var r=Math.round(h*10)/10;
+  $('hours').textContent=r.toLocaleString('en-GB')+(r===1?' hour':' hours');
+  $('cost').textContent='£'+Math.round(cost).toLocaleString('en-GB');
+ }
+ ['n','m','c','s'].forEach(function(id){$(id).addEventListener('input',estimate)});
+ estimate();render();
+})();
+</script>
+</body>
+</html>
